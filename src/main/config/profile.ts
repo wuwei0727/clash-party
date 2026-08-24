@@ -949,6 +949,8 @@ export async function setProfileStr(id: string, content: string): Promise<void> 
     return
   }
   await atomicWriteFile(profilePath(id), content, { encoding: 'utf8' })
+  // 写入完成后读取 current，避免订阅切换与文件更新交错时漏掉热重载
+  const { current } = await getProfileConfig(true)
   if (current === id) await reloadCurrentProfile()
 }
 

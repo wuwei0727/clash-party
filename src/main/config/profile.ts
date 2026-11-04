@@ -950,8 +950,8 @@ export async function setProfileStr(id: string, content: string): Promise<void> 
   }
   await atomicWriteFile(profilePath(id), content, { encoding: 'utf8' })
   // 写入完成后读取 current，避免订阅切换与文件更新交错时漏掉热重载
-  const { current } = await getProfileConfig(true)
-  if (current === id) await reloadCurrentProfile()
+  const { current: latestCurrent } = await getProfileConfig(true)
+  if (latestCurrent === id) await reloadCurrentProfile()
 }
 
 // 当前订阅的内容已替换：热加载，失败则回退到重启核心

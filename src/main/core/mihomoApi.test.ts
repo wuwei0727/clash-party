@@ -41,6 +41,10 @@ vi.mock('../config', () => ({
   manageSmartOverride: vi.fn(async () => {})
 }))
 
+vi.mock('../config/profile', () => ({
+  getProfileItem: vi.fn(async () => undefined)
+}))
+
 vi.mock('electron', () => ({ app: { isReady: vi.fn(() => true) } }))
 vi.mock('../traffic/recorder', () => ({ recordTrafficUsage: vi.fn() }))
 vi.mock('./dnsOverrideGuard', () => ({ syncControlDnsAfterApply: vi.fn(async () => {}) }))
